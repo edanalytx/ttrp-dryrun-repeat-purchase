@@ -42,3 +42,15 @@ The check prints a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at
 - Use only the made-up data in `data/raw/`.
 - Never commit passwords, keys or tokens.
 - AI tools are allowed. Use the card's **Copy AI context** button, ask for hints first, and make sure you can explain every line you hand in.
+
+## Backlog 1: the customer-month dataset (from the order export)
+
+```
+make setup      # once
+make data       # reads data/raw/export/order_events.jsonl, writes data/processed/*.parquet and validation_report.json
+make test       # runs every test, as GitHub Actions does
+```
+
+- `src/read_export.py` reads the export line by line. A bad line (not JSON, unknown status, qty 0 or less) stops it and names the line number. Repeated `event_id`s are skipped and counted.
+- `src/build_dataset.py` makes one row per customer and forecast month. Features use only fulfilled orders dated before the first day of the month; only `buys_next_month` looks inside it.
+- A copy of the latest validation report is in `reports/validation_report.json`.

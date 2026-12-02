@@ -1,0 +1,24 @@
+{
+  "events_read": 5515,
+  "repeated_events_skipped": 49,
+  "orders_by_final_status": {
+    "CANCELLED": 221,
+    "FULFILLED": 2281,
+    "RETURNED": 154
+  },
+  "rows_written": 1275,
+  "months_used": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ]
+}
